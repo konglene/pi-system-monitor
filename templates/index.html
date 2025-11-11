@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pi System Monitor</title>
+  <style>
+    body { font-family: sans-serif; background: #f7f7f7; text-align: center; margin-top: 50px; }
+    .card { background: white; padding: 20px; margin: auto; width: 300px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>System Monitor</h1>
+    <p><b>CPU:</b> {{ info.cpu }}%</p>
+    <p><b>Memory:</b> {{ info.memory }}%</p>
+    <p><b>Disk:</b> {{ info.disk }}%</p>
+    <p><b>Uptime:</b> {{ info.uptime }}</p>
+  </div>
+</body>
+</html>
