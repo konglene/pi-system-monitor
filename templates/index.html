@@ -1,19 +1,58 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Pi System Monitor</title>
-  <style>
-    body { font-family: sans-serif; background: #f7f7f7; text-align: center; margin-top: 50px; }
-    .card { background: white; padding: 20px; margin: auto; width: 300px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Monitor</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="../static/style.css">
+
 </head>
 <body>
-  <div class="card">
-    <h1>System Monitor</h1>
-    <p><b>CPU:</b> {{ info.cpu }}%</p>
-    <p><b>Memory:</b> {{ info.memory }}%</p>
-    <p><b>Disk:</b> {{ info.disk }}%</p>
-    <p><b>Uptime:</b> {{ info.uptime }}</p>
-  </div>
+    <div class="container">
+        <h1>System Monitor</h1>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">CPU Usage</div>
+                <div class="stat-value"><span id="cpu">0</span><span class="stat-unit">%</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Memory Usage</div>
+                <div class="stat-value"><span id="memory">0</span><span class="stat-unit">%</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Disk Usage</div>
+                <div class="stat-value"><span id="disk">0</span><span class="stat-unit">%</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">System Uptime</div>
+                <div class="stat-value" style="font-size: 1.5em;"><span id="uptime">Loading...</span></div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-title">CPU Usage Over Time</div>
+            <div class="chart-wrapper">
+                <canvas id="cpuChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-title">Memory Usage Over Time</div>
+            <div class="chart-wrapper">
+                <canvas id="memoryChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-title">Disk Usage Over Time</div>
+            <div class="chart-wrapper">
+                <canvas id="diskChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+<script src="../static/scripts/script.js"></script>
 </body>
 </html>
